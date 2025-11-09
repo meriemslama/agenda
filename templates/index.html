@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>مخطط اليوم</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo&family=Changa&family=Lateef&family=Tajawal&display=swap" rel="stylesheet">
+     <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="planner-container">
+    <!-- Header -->
+    <div class="planner-header">
+        
+        <div class="planner-date">
+            <h1>مخطط اليوم</h1>
+            <form method="get" id="date-form">
+                <input type="date" name="date" value="{{ date }}" onchange="document.getElementById('date-form').submit();">
+            </form>
+        </div>
+        <!-- Cercles des jours de la semaine -->
+        <div class="week-days">
+             {% set days_ar = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"] %}
+           {% set current_day_index = (datetime.strptime(date, "%Y-%m-%d").weekday() + 1) % 7 %}
+            {% for i in range(7) %}
+                <div class="day-item {% if i == current_day_index %}active{% endif %}">
+                    <div class="day-circle"></div>
+                    <span class="day-name">{{ days_ar[i] }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <form method="post" id="mainForm">
+        
+        <!-- Wird & Athkar -->
+        <div class="adhkar-section">
+            <div class="morning-container">
+            <div class=" adhkar morning">
+                <strong>ورد الحفظ :</strong>
+                <p> سورة : {{ wird }} </p>
+            </div>
+             <div class="adhkar morning ">
+                  <p>لا تنسي حفظ القران    </p>
+            </div>
+            </div>
+            <div class="adhkar evening">
+                <strong>أذكار اليوم:</strong>
+                <p>{{ athkar }}</p>
+                <div class="counter-container">
+                    <button type="button" id="minusBtn">-</button>
+                    <span id="athkarCount">{{ athkar_count_value }}</span> / <span id="athkarTarget">{{ athkar_target }}</span>
+                    <button type="button" id="plusBtn">+</button>
+                </div>
+                <input type="hidden" name="athkar_count" id="athkarCountInput" value="{{ athkar_count_value }}">
+            </div>
+        </div>
+
+        <!-- Tasks, Prayers, Notes -->
+    
+
+        <!-- Tasks Section -->
+        <div class="tasks-section">
+            <h2>المهام اليومية</h2>
+            <div class="text-center mb-3">
+                <button type="button" id="openTaskModal" class="btn btn-primary">إضافة مهمة جديدة</button>
+            </div>
+            <div class="task-list">
+                {% for task in tasks %}
+                <div class="task-item">
+                     <span class="delete-icon" role="button" aria-label="حذف" title="حذف" data-title="{{ task['Title'] }}">✖</span>
+                    <input type="checkbox" name="tasks" value="{{ task['Title'] }}" id="task{{ loop.index }}" {% if task['Title'] in completed %}checked{% endif %}>
+                    <label for="task{{ loop.index }}">{{ task['Title'] }} - {{ task['Description'] }}</label>
+                   
+                </div>
+                {% endfor %}
+
+                <!-- Modal pour nouvelle tâche -->
+                <div id="taskModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h4>إضافة مهمة جديدة</h4>
+                        <input type="text" id="modalTitle" placeholder="عنوان المهمة">
+                        <input type="text" id="modalDesc" placeholder="وصف المهمة">
+                        <select id="modalPriority">
+                            <option value="عالية">عالية</option>
+                            <option value="متوسطة">متوسطة</option>
+                            <option value="منخفضة">منخفضة</option>
+                        </select>
+                        <button type="button" id="saveTaskBtn">حفظ المهمة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+   <div class="ligne">
+        <!-- Prayers Section -->
+        <div class="prayers-section">
+            <h2> الصلوات</h2>
+            <div class="prayers-grid">
+                {% for p in prayers.keys() %}
+                <div>
+                    <label for="{{ p }}">{{ p }}</label>
+                    <input type="checkbox" name="{{ p }}" id="{{ p }}" {% if prayers[p] %}checked{% endif %}>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+           <div class="prayers-section">
+            <h2> الوجبات</h2>
+            <div class="repas">
+                <div>
+                    
+                    <input type="text" name="breakfast" value="{{ meals.breakfast }}">
+                    <label for="">الافطار</label>
+                </div>
+                <div>
+                    
+                    <input type="text"  name="lunch" value="{{ meals.lunch }}">
+                    <label for="">الغداء</label>
+                </div>
+                
+                <div>
+                    
+                    <input type="text" name="dinner" value="{{ meals.dinner }}">
+                    <label for="">العشاء</label>
+                </div>
+                
+            </div>
+        </div>
+    </div> 
+    <div class="ligne1">
+        <!-- Prayers Section -->
+        <div class="prayers-section">
+            <h2> اهداف اليوم</h2>
+            <div class="prayers-grid">
+                <ol>
+                    <li class="item"><div > <input type="text" name="goal_1" value="{{ goals[0] }}"></div></li>
+                    <li class="item"><div > <input type="text" name="goal_2" value="{{ goals[1] }}"></div></li>
+                    <li class="item"><div > <input type="text" name="goal_3" value="{{ goals[2] }}" ></div></li>
+                    <li class="item"><div > <input type="text" name="goal_4" value="{{ goals[3] }}"></div></li>
+                </ol>
+            </div>
+        </div>
+        <div class="prayers-section">
+             <div class="notes-section">
+                <h2>ملاحظات</h2>
+                <textarea name="notes" id="notes" rows="4" >{{ notes }}</textarea>
+            </div>
+        </div>
+        <div class="prayers-section">
+            <h2> مهام الغد </h2>
+            <div class="prayers-grid1">
+                <ol>
+                     <li>
+                        <div class="item">
+                            <div class="input">
+                                <input type="text"name="t_1"value="{{ t[0] }}">
+                            </div>
+                        </div>
+                    </li>
+                     <li>
+                        <div class="item">
+                            <div class="input">
+                                <input type="text"name="t_2"value="{{ t[1] }}">
+                            </div>
+                        </div>
+                    </li>
+                     <li>
+                        <div class="item">
+                            <div class="input">
+                                <input type="text"name="t_3"value="{{ t[2] }}">
+                            </div>
+                        </div>
+                    </li>
+                     <li>
+                        <div class="item">
+                            <div class="input">
+                                <input type="text"name="t_4"value="{{ t[3] }}">
+                            </div>
+                        </div>
+                    </li>
+                     <li>
+                        <div class="item">
+                            <div class="input">
+                                <input type="text"name="t_5"value="{{ t[4] }}">
+                            </div>
+                        </div>
+                    </li> 
+            </div>
+        </div>
+        
+    </div> 
+    <div class="ligne">
+        <!-- Prayers Section -->
+        <div class="prayers-section">
+            <h2> شرب الماء</h2>
+            <div class="prayers-grid2">
+                 {% for i in range(1, 16) %}
+                <i class="fa-solid fa-bottle-water water-icon {% if i <= water_count %}active{% endif %}" 
+                 data-index="{{i}}" onclick="toggleWater(this)"></i>
+                {% endfor %}
+            </div>
+             
+            <input type="hidden" name="water_count" id="water_count" value="{{ water_count }}">
+        </div>
+        <div class="prayers-section">
+            <h2> تقييم </h2>
+            <div class="repas">
+                    {% for i in range(1,6) %}
+                    <i class="fa-regular fa-face-{{ ['frown','meh','smile','grin','laugh-beam'][i-1] }} emoji-icon {% if i == satisfaction_level %}selected level-{{i}}{% endif %}" 
+                    data-level="{{i}}" onclick="setSatisfaction(this)"></i>
+                    {% endfor %}
+                
+                <input type="hidden" name="satisfaction_level" id="satisfaction_level" value="{{ satisfaction_level }}">
+            </div>
+        </div> 
+    </div>
+        <!-- Notes Section -->
+       
+
+        <button type="submit" id="saveBtn"class="add-task">حفظ التقدم</button>
+        <form method="post" id="mainForm">
+        
+    </form>
+    <!-- Notification -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-message {{ category }}">
+      {{ messages[0] }}
+    </div>
+  {% endif %}
+{% endwith %}
+</div>
+
+    <!-- Footer -->
+    <div class="planner-footer">
+        جميع الحقوق محفوظة © 2025
+    </div>
+</div>
+
+<script>
+function toggleWater(elem){
+    let index = parseInt(elem.dataset.index);
+    let current = parseInt(document.getElementById('water_count').value);
+
+    if(elem.classList.contains('active')){
+        elem.classList.remove('active');
+        document.getElementById('water_count').value = current - 1;
+    } else {
+        elem.classList.add('active');
+        document.getElementById('water_count').value = current + 1;
+    }
+}
+
+function setSatisfaction(elem){
+    // retirer toutes les classes selected + level-X
+    document.querySelectorAll('.emoji-icon').forEach(e => {
+        e.classList.remove('selected', 'level-1', 'level-2', 'level-3', 'level-4', 'level-5');
+    });
+
+    // ajouter la classe selected + level correspondant
+    const level = elem.dataset.level;
+    elem.classList.add('selected', 'level-' + level);
+
+    // mettre à jour l'input hidden
+    document.getElementById('satisfaction_level').value = level;
+}
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.delete-icon').forEach(icon => {
+        icon.addEventListener('click', async function() {
+            const title = this.getAttribute('data-title');
+            if (!title) {
+                alert('عنوان المهمة غير موجود');
+                return;
+            }
+            // Confirmation
+            const confirmDelete = confirm(`هل أنت متأكد من حذف المهمة: "${title}"؟`);
+            if (!confirmDelete) return;
+
+            const response = await fetch('/delete_task', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ Title: title })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                // Supprimer la ligne du DOM
+                this.closest('.task-item')?.remove();
+                // Afficher la notification Flask
+                // Notification flottante à droite
+                const notif = document.createElement('div');
+                notif.className = 'toast-success';
+                notif.innerText = `تم حذف المهمة: ${title}`;
+                document.body.appendChild(notif);
+                setTimeout(() => notif.remove(), 3000); // disparaît après 
+            } else {
+                alert('فشل الحذف');
+            }
+        });
+    });
+});
+
+    // Notification sur sauvegarde
+    const saveprogressBtn = document.getElementById('saveBtn');
+    const form = document.getElementById('mainForm');
+    const notification = document.getElementById('notification');
+
+    saveprogressBtn.addEventListener('click', function() {
+    // Afficher notification
+    notification.classList.add('show');
+
+    // Attendre un peu avant de soumettre le formulaire
+    setTimeout(() => {
+        form.submit();
+    }, 1000); // 1 seconde avant d’envoyer le formulaire
+
+    // Masquer la notification après 3 secondes
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+});
+
+    // Athkar counter
+    let count = parseInt(document.getElementById('athkarCount').innerText);
+    const target = parseInt(document.getElementById('athkarTarget').innerText);
+    const countDisplay = document.getElementById('athkarCount');
+    const countInput = document.getElementById('athkarCountInput');
+
+    document.getElementById('plusBtn').onclick = () => {
+        if (count < target) count++;
+        countDisplay.innerText = count;
+        countInput.value = count;
+    };
+    document.getElementById('minusBtn').onclick = () => {
+        if (count > 0) count--;
+        countDisplay.innerText = count;
+        countInput.value = count;
+    };
+
+    // Modal tâches
+    const modal = document.getElementById("taskModal");
+    const openBtn = document.getElementById("openTaskModal");
+    const closeBtn = document.querySelector(".close");
+    const saveBtn = document.getElementById("saveTaskBtn");
+    const titleInput = document.getElementById("modalTitle");
+    const descInput = document.getElementById("modalDesc");
+    const prioritySelect = document.getElementById("modalPriority");
+
+    openBtn.onclick = () => { modal.style.display = "block"; }
+    closeBtn.onclick = () => { modal.style.display = "none"; }
+    window.onclick = e => { if(e.target == modal) modal.style.display = "none"; }
+
+    const saveTask = () => {
+        const title = titleInput.value.trim();
+        const desc = descInput.value.trim();
+        const priority = prioritySelect.value;
+
+        if(title) {
+            fetch('/add_task', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({Title: title, Description: desc, Priority: priority}),
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.success) {
+                    modal.style.display = "none";
+                    titleInput.value = "";
+                    descInput.value = "";
+                    prioritySelect.value = "متوسطة";
+                    location.reload();
+                } else {
+                    alert("Erreur lors de l'ajout de la tâche");
+                }
+            });
+        } else {
+            alert("الرجاء إدخال عنوان المهمة");
+        }
+    }
+     document.querySelectorAll('.water-icon').forEach(icon => {
+    icon.addEventListener('click', () => {
+      icon.classList.toggle('drunk');
+    });
+  });
+     // gestion des émojis colorés
+  const emojis = document.querySelectorAll('.emoji-icon');
+  emojis.forEach(e => {
+    e.addEventListener('click', () => {
+      emojis.forEach(em => em.classList.remove('selected', 'level-1', 'level-2', 'level-3', 'level-4', 'level-5'));
+      const level = e.dataset.level;
+      e.classList.add('selected', `level-${level}`);
+    });
+  });
+
+    saveBtn.onclick = saveTask;
+    [titleInput, descInput].forEach(el => el.addEventListener("keydown", e => { if(e.key === "Enter") saveTask(); }));
+    
+</script>
+</body>
+</html>

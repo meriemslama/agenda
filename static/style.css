@@ -1,0 +1,751 @@
+/* Général */
+body {
+    background-color: #f7f4ef;
+     font-family: 'Tajawal', sans-serif; /* élégant et lisible */
+    direction: rtl;
+    color: #4b3a2f;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 0;
+   
+    background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+}
+.flash-message {
+  position: fixed;
+  top: 30px;
+  right: 40px;
+   background: linear-gradient(135deg, #f0a980, #eec67c);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-weight: 500;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+  animation: fadeInOut 4s ease-in-out forwards;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-10px); }
+  10%, 80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4caf50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.5s, transform 0.5s;
+    z-index: 1000;
+}
+
+/* Notification visible */
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Container */
+.planner-container {
+    background-color: #fffaf3;
+    width: 750px;
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 2px solid #f1e1ca;
+    position: relative;
+    transition: all 0.3s ease;
+    height: 1400px;
+}
+.planner-container:hover {
+    transform: scale(1.02);
+}
+
+/* Header */
+.planner-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.planner-header h1 {
+    font-size: 20px;
+    color: #6c4e33;
+    margin: 10px 0;
+    font-weight: 700;
+}
+.planner-date {
+    font-size: 18px;
+    color: #86694f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.planner-date input {
+    border: 1px solid #e5d1b8;
+    border-radius: 10px;
+    padding: 6px 12px;
+    background-color: #fffaf3;
+    font-family: 'amiri ', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+.planner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items:normal;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.planner-date input[type="date"]{
+    background-color: #f9f4ef;
+    border: 1px solid #d6c4b2;
+    border-radius: 8px;
+    
+   
+    font-size: 1rem;           /* agrandit le texte */
+    width: 120px;              /* largeur du champ */
+    height: 30px;              /* hauteur du champ */
+    color: #7c5634;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.planner-date input[type="date"]:hover {
+    background-color: #f2e6da;
+    border-color: #c8a98e;
+}
+.planner-date h1{
+    padding-left: 10px;
+}
+.planner-date #date-form{
+    font-size: medium;
+}
+
+/* Jours de la semaine */
+.week-days {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+.day-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.day-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #e6d5c3; /* beige clair */
+    border: 1px solid #d5bfa4;
+    transition: all 0.3s ease;
+}
+
+.day-item.active .day-circle {
+    background-color: #c59b76; /* nude accentuée */
+    border-color: #a97f5c;
+    transform: scale(1.2);
+}
+
+.day-name {
+    font-size: 10px;
+    color: #6b5b4a; /* brun doux */
+    margin-top: 3px;
+    text-align: center;
+}
+
+/* Input date nude style */
+
+
+
+
+
+/* Wird & Athkar */
+.adhkar-section {
+    
+    display: flex;
+     flex-direction: row-reverse; /* pour aligner la partie morning à droite */
+      gap: 15px;
+    justify-content: space-between;
+     align-items: stretch; /* force les hauteurs égales */
+    margin-top: 20px;
+   direction: ltr;
+}
+.adhkar {
+    flex: 1;
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 20px;
+    border-radius: 15px;
+    font-size: 20px;
+    line-height: 1.6;
+    border: 1px solid #f1dcc2;
+    background-color: #fffaf0;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.adhkar p {
+     font-family: 'Amiri', sans-serif; /* élégant et lisible */
+    margin: 8px 0 0 0;
+    font-size: 20px;
+    font-weight: 400;
+}
+.adhkar:hover {
+    transform: translateY(-5px);
+    background-color: #fff1de;
+}
+
+.morning-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 10px;
+}
+.morning , .evening {
+   font-family: 'Amiri', serif; /* police calligraphique classique pour Quran/Wird */
+    font-size: 25px;
+    line-height: 1;
+    text-align: center;
+    color: #b85c38;
+    font-weight: 400;
+    background-color: #f7dfbb1a;
+  border-radius: 10px;
+  padding-top: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+
+
+}
+.morning{
+    flex: 1;
+}
+.evening {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/*
+.evening {
+      font-family: 'Amiri', sans-serif; /* élégant et lisible 
+    font-size: 23px;
+    line-height: 1.6;
+    text-align: center;
+    color: #3b4a6b;
+    font-weight: 500;
+}*/
+.counter-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #7d5a91;
+}
+
+.counter-container button {
+    background-color: #f9e5cc;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.counter-container button:hover {
+    background-color: #f6d7b1;
+    transform: scale(1.1);
+}
+
+
+/* Tasks */
+.tasks-section h2 {
+    background-color: #f9e5cc;
+    padding: 10px 18px;
+    border-radius: 12px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 600;
+}
+.toast-success {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4caf50;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    animation: slideIn 0.5s, fadeOut 0.5s 2.5s forwards;
+    z-index: 9999;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; }
+}
+.delete-icon {
+    cursor: pointer;
+    color: rgba(243, 213, 129, 0.856);       /* rouge discret */
+    font-size: 15px;   /* taille modérée */
+    margin-left: 10px;
+   
+    padding: 5px;
+    
+    transition: color 0.2s ease;
+    border-radius: 20%;
+    height: 20px; 
+}
+
+.delete-icon:hover {
+    background-color: #f1e496;
+    color: #b85c38;
+    
+    transform: scale(1.2);
+    box-shadow: 0 2px 6px rgba(121, 94, 6, 0.89);
+}
+.task-list {
+      display: grid;
+    grid-template-columns: repeat(2, 1fr); /* deux colonnes */
+  
+    margin-top: 12px;
+    background-color: #fffaf5;
+    border-radius: 18px;
+    border: 1px solid #f3e0c5;
+    
+}
+.task-item {
+    display: flex;
+    align-items: center;
+  
+    margin-bottom: 12px;
+    background-color: #fdf3e6;
+   
+    margin: 10px;
+    border-radius: 12px;
+    border: 1px solid #f1dfbf;
+    display: flex;
+   
+    align-items: center;
+    font-size: 16px;
+    font-weight: 550;
+}
+.task-item label {
+    flex: 1;
+    cursor: pointer;
+}
+
+
+.task-item input[type="checkbox"] {
+    transform: scale(1.4);
+    accent-color: #c9975c;
+    margin-left: 12px;
+    cursor: pointer;
+     width: 18px;
+    height: 18px;
+}
+/* Fond du modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    
+    width: 100%; height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+/* Contenu du modal */
+.modal-content {
+    background-color: #fffaf3;
+    margin: 10% auto;
+    padding: 25px;
+    border: 2px solid #f1e1ca;
+    border-radius: 20px;
+    width: 400px;
+    text-align: center;
+    font-family: 'Amiri', serif;
+    position: relative;
+    animation: slideDown 0.4s ease;
+}
+
+/* Bouton fermer */
+.close {
+    color: #60462b;
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #d7a86e;
+}
+
+/* Inputs modal */
+.modal-content input,
+.modal-content select {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 12px;
+    border: 1px solid #f2dcc2;
+    font-size: 16px;
+}
+
+#saveTaskBtn {
+    background-color: #d7a86e;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+   
+}
+
+#saveTaskBtn:hover {
+    background-color: #b68a56;
+}
+/* Bouton d'ajout de tâche */
+#openTaskModal {
+    display: inline-block;
+    background-color: #d7a86e;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px ;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-left: 610px;
+    margin-top: -1000px;
+}
+
+#openTaskModal:hover {
+    background-color: #b68a56;
+    transform: scale(1.05);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+#openTaskModal:active {
+    transform: scale(0.98);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.text-center {
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+
+/* Prayers */
+.ligne{
+   display: grid; 
+    grid-template-columns: 1fr 1fr;
+    gap:20px
+}
+.ligne1{
+   display: grid; 
+    grid-template-columns: 1fr 1fr 1fr;
+    gap:10px;
+    padding-left: 10px;
+    
+}
+.prayers-section h2 {
+    background-color: #f9e5cc;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.prayers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 2fr);
+    grid-template-rows: auto;
+    gap: 12px;
+    margin-top: 12px;
+    margin-bottom: 3px;
+    background-color: #fffaf5;
+    border-radius: 15px;
+    border: 1px solid #f3e0c5;
+    padding: 15px;
+   
+}
+.prayers-grid2 {
+    display: flex;
+    
+    margin-top: 12px;
+    margin-bottom: 3px;
+    background-color: #fffaf5;
+    border-radius: 15px;
+    border: 1px solid #f3e0c5;
+    padding: 10px;
+    padding-top: 15px;
+    padding-bottom: 20px;
+   
+}
+.prayers-grid2 i{
+    padding-left: 5px;
+}
+.prayers-grid2 i:hover{
+    color: #504b4b;
+}
+
+  .emoji-section {
+    margin-top: 30px;
+  }
+
+  .emoji-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 10px;
+  }
+
+  .emoji-icon {
+    font-size: 36px;
+    color: #999;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+    margin-left: 10px;
+  }
+
+ 
+
+  /* Couleurs différentes selon le niveau */
+  .emoji-icon.selected.level-1 { color: #e53935; }  /* rouge */
+  .emoji-icon.selected.level-2 { color: #fb8c00; }  /* orange */
+  .emoji-icon.selected.level-3 { color: #fdd835; }  /* jaune */
+  .emoji-icon.selected.level-4 { color: #43a047; }  /* vert */
+  .emoji-icon.selected.level-5 { color: #1e88e5; }  /* bleu */
+
+  .water-icon {
+    font-size: 30px;
+    color: #b0bec5; 
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .water-icon.drunk {
+    color: #1c6a91; /* gris quand bue */
+  }
+
+
+  
+
+ 
+
+ 
+.repas{
+    
+    gap: 12px;
+    margin-top: 12px;
+    background-color: #fffaf5;
+    border-radius: 15px;
+    border: 1px solid #f3e0c5;
+    padding: 15px;
+   
+}
+.prayers-grid div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    padding: 10px 14px;
+    
+    border-bottom: 1px solid #f1dfbf;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+.prayers-grid ol .item {
+    padding-top: -15px;
+    margin-top: -10px;
+}
+.prayers-grid ol  {
+   
+    margin-top: -10px;
+}
+.prayers-grid ol .item div input[type="text"]{
+    border: none;
+    height: 20px;
+}
+.prayers-grid1 ol .item .input input[type="text"]{
+    border: none;
+    width: 170px;
+    border: none
+    
+}
+
+.prayers-grid1 {
+    margin-top: 12px;
+    margin-right: -30px;
+    background-color: #fffaf5;
+    border-radius: 15px;
+    border: 1px solid #f3e0c5;
+    width: 250px;
+}
+.water-icon {
+    color: lightgray;
+    cursor: pointer;
+}
+.water-icon.active {
+    color: blue;  /* ou autre couleur */
+}
+.emoji-icon {
+    color: gray;
+    cursor: pointer;
+}
+
+.prayers-grid1 ol .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 200px;
+    border-bottom: 1px solid #f1dfbf;
+    font-size: 16px;
+    font-weight: 550;
+    transition: background 0.2s;
+    
+}
+.repas div {
+   
+    align-items: center;
+    
+    padding: 7px 5px;
+    
+    border-bottom: 1px solid #f1dfbf;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s;
+    width: 300px;
+}
+.repas div input[type="text"] {
+    border: none;
+    background-color: #fffaf5;
+    padding: 10px 14px;
+    width: 200px;
+
+}
+.repas div input[type="text"]:hover{
+    border: none;
+    background-color: #fff0e0;
+
+}
+.prayers-grid div:hover {
+    background-color: #fff0e0;
+    border-radius: 12px;
+}
+.repas div:hover {
+    background-color: #fff0e0;
+    border-radius: 12px;
+}
+.prayers-grid label {
+    font-weight: 550;
+}
+.repas label {
+    font-weight: 550;
+    
+    margin-right: 10px;
+}
+
+
+/* Notes */
+.notes-section h2 {
+    background-color: #f9e5cc;
+    padding: 10px 5px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 600;
+    width: 180px;
+}
+.notes-section textarea {
+    width:70%;
+    border: none;
+    border-radius: 15px;
+    margin-top: 12px;
+    margin-left: 200px;
+
+    padding: 14px;
+    background-color: #fffaf5;
+    border: 1px solid #f2e0c5;
+    resize: none;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 18px;
+    color: #4b3a2f;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* Button */
+.add-task {
+    margin-top: 15px;
+    background-color: #f9e5cc;
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    padding-right: 50px;
+    padding-left: 50px;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    color: #60462b;
+    font-weight: 1000;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    margin-right: 300px;
+}
+
+
+.add-task:hover {
+    background-color: #f6d7b1;
+    transform: scale(1.05);
+}
+
+/* Footer */
+.planner-footer {
+    text-align: center;
+    margin-top: 1500px;
+    color: #7b6754;
+    font-size: 16px;
+    margin-left: -50px;
+    position: absolute;
+}
+
+/* Animations */
+.planner-container {
+    animation: fadeIn 1s ease;
+}
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
